@@ -10,33 +10,159 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AuthenticatedExecucoesRouteImport } from './routes/_authenticated/execucoes'
+import { Route as AuthenticatedNovaCandidaturaRouteImport } from './routes/_authenticated/nova-candidatura'
+import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
+import { Route as AuthenticatedVagasRouteImport } from './routes/_authenticated/vagas'
+import { Route as ApiIntegracaoRouteImport } from './routes/api/integracao'
+import { Route as AuthenticatedCandidaturasIndexRouteImport } from './routes/_authenticated/candidaturas.index'
+import { Route as AuthenticatedCandidaturasIdRouteImport } from './routes/_authenticated/candidaturas.$id'
+import { Route as ApiPublicIntegracaoRouteImport } from './routes/api/public/integracao'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedExecucoesRoute = AuthenticatedExecucoesRouteImport.update({
+  id: '/execucoes',
+  path: '/execucoes',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedNovaCandidaturaRoute =
+  AuthenticatedNovaCandidaturaRouteImport.update({
+    id: '/nova-candidatura',
+    path: '/nova-candidatura',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPainelRoute = AuthenticatedPainelRouteImport.update({
+  id: '/painel',
+  path: '/painel',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedVagasRoute = AuthenticatedVagasRouteImport.update({
+  id: '/vagas',
+  path: '/vagas',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiIntegracaoRoute = ApiIntegracaoRouteImport.update({
+  id: '/api/integracao',
+  path: '/api/integracao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedCandidaturasIndexRoute =
+  AuthenticatedCandidaturasIndexRouteImport.update({
+    id: '/candidaturas/',
+    path: '/candidaturas/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCandidaturasIdRoute =
+  AuthenticatedCandidaturasIdRouteImport.update({
+    id: '/candidaturas/$id',
+    path: '/candidaturas/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const ApiPublicIntegracaoRoute = ApiPublicIntegracaoRouteImport.update({
+  id: '/api/public/integracao',
+  path: '/api/public/integracao',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/execucoes': typeof AuthenticatedExecucoesRoute
+  '/nova-candidatura': typeof AuthenticatedNovaCandidaturaRoute
+  '/painel': typeof AuthenticatedPainelRoute
+  '/vagas': typeof AuthenticatedVagasRoute
+  '/api/integracao': typeof ApiIntegracaoRoute
+  '/candidaturas/$id': typeof AuthenticatedCandidaturasIdRoute
+  '/api/public/integracao': typeof ApiPublicIntegracaoRoute
+  '/candidaturas/': typeof AuthenticatedCandidaturasIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/execucoes': typeof AuthenticatedExecucoesRoute
+  '/nova-candidatura': typeof AuthenticatedNovaCandidaturaRoute
+  '/painel': typeof AuthenticatedPainelRoute
+  '/vagas': typeof AuthenticatedVagasRoute
+  '/api/integracao': typeof ApiIntegracaoRoute
+  '/candidaturas/$id': typeof AuthenticatedCandidaturasIdRoute
+  '/api/public/integracao': typeof ApiPublicIntegracaoRoute
+  '/candidaturas': typeof AuthenticatedCandidaturasIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/login': typeof LoginRoute
+  '/_authenticated/execucoes': typeof AuthenticatedExecucoesRoute
+  '/_authenticated/nova-candidatura': typeof AuthenticatedNovaCandidaturaRoute
+  '/_authenticated/painel': typeof AuthenticatedPainelRoute
+  '/_authenticated/vagas': typeof AuthenticatedVagasRoute
+  '/api/integracao': typeof ApiIntegracaoRoute
+  '/_authenticated/candidaturas/$id': typeof AuthenticatedCandidaturasIdRoute
+  '/api/public/integracao': typeof ApiPublicIntegracaoRoute
+  '/_authenticated/candidaturas/': typeof AuthenticatedCandidaturasIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/execucoes'
+    | '/nova-candidatura'
+    | '/painel'
+    | '/vagas'
+    | '/api/integracao'
+    | '/candidaturas/$id'
+    | '/api/public/integracao'
+    | '/candidaturas/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/execucoes'
+    | '/nova-candidatura'
+    | '/painel'
+    | '/vagas'
+    | '/api/integracao'
+    | '/candidaturas/$id'
+    | '/api/public/integracao'
+    | '/candidaturas'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/login'
+    | '/_authenticated/execucoes'
+    | '/_authenticated/nova-candidatura'
+    | '/_authenticated/painel'
+    | '/_authenticated/vagas'
+    | '/api/integracao'
+    | '/_authenticated/candidaturas/$id'
+    | '/api/public/integracao'
+    | '/_authenticated/candidaturas/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  ApiIntegracaoRoute: typeof ApiIntegracaoRoute
+  ApiPublicIntegracaoRoute: typeof ApiPublicIntegracaoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +174,106 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/execucoes': {
+      id: '/_authenticated/execucoes'
+      path: '/execucoes'
+      fullPath: '/execucoes'
+      preLoaderRoute: typeof AuthenticatedExecucoesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/nova-candidatura': {
+      id: '/_authenticated/nova-candidatura'
+      path: '/nova-candidatura'
+      fullPath: '/nova-candidatura'
+      preLoaderRoute: typeof AuthenticatedNovaCandidaturaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/painel': {
+      id: '/_authenticated/painel'
+      path: '/painel'
+      fullPath: '/painel'
+      preLoaderRoute: typeof AuthenticatedPainelRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/vagas': {
+      id: '/_authenticated/vagas'
+      path: '/vagas'
+      fullPath: '/vagas'
+      preLoaderRoute: typeof AuthenticatedVagasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/integracao': {
+      id: '/api/integracao'
+      path: '/api/integracao'
+      fullPath: '/api/integracao'
+      preLoaderRoute: typeof ApiIntegracaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/candidaturas/': {
+      id: '/_authenticated/candidaturas/'
+      path: '/candidaturas'
+      fullPath: '/candidaturas/'
+      preLoaderRoute: typeof AuthenticatedCandidaturasIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/candidaturas/$id': {
+      id: '/_authenticated/candidaturas/$id'
+      path: '/candidaturas/$id'
+      fullPath: '/candidaturas/$id'
+      preLoaderRoute: typeof AuthenticatedCandidaturasIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/public/integracao': {
+      id: '/api/public/integracao'
+      path: '/api/public/integracao'
+      fullPath: '/api/public/integracao'
+      preLoaderRoute: typeof ApiPublicIntegracaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedExecucoesRoute: typeof AuthenticatedExecucoesRoute
+  AuthenticatedNovaCandidaturaRoute: typeof AuthenticatedNovaCandidaturaRoute
+  AuthenticatedPainelRoute: typeof AuthenticatedPainelRoute
+  AuthenticatedVagasRoute: typeof AuthenticatedVagasRoute
+  AuthenticatedCandidaturasIdRoute: typeof AuthenticatedCandidaturasIdRoute
+  AuthenticatedCandidaturasIndexRoute: typeof AuthenticatedCandidaturasIndexRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedExecucoesRoute: AuthenticatedExecucoesRoute,
+  AuthenticatedNovaCandidaturaRoute: AuthenticatedNovaCandidaturaRoute,
+  AuthenticatedPainelRoute: AuthenticatedPainelRoute,
+  AuthenticatedVagasRoute: AuthenticatedVagasRoute,
+  AuthenticatedCandidaturasIdRoute: AuthenticatedCandidaturasIdRoute,
+  AuthenticatedCandidaturasIndexRoute: AuthenticatedCandidaturasIndexRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  LoginRoute: LoginRoute,
+  ApiIntegracaoRoute: ApiIntegracaoRoute,
+  ApiPublicIntegracaoRoute: ApiPublicIntegracaoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

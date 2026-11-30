@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- The n8n integration endpoint lives in `src/lib/integracao.server.ts`, exposed at both `/api/integracao` (requested path) and `/api/public/integracao` (reachable when the published site requires sign-in); it authenticates with `x-seleta-key` against `integracao_segredos.chave_integracao`, compared in constant time.
+- `integracao_segredos` has RLS with no policies on purpose: only server code using the service-role client reads it.
+- `eventos` is append-only, enforced by a trigger that blocks UPDATE/DELETE for every role; never add a way around it (this also means candidaturas with events cannot be deleted).
+- Recruiters (any signed-in user) may only update decision columns on `candidaturas`, `resolvido` on `erros_execucao` and `lida` on `notificacoes`, enforced by column-level GRANTs; automation writes go through the integration endpoint.
+- Public sign-up is disabled; accounts are created by an admin. Signed-in pages live under `src/routes/_authenticated/` with `ssr: false` because the session is browser-stored.
+- The "Não seguir" justification rule lives in `src/lib/decisao.ts` with tests in `src/test/decisao.test.ts`.

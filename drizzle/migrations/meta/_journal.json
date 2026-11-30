@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796070737813,
+      "tag": "0000_seleta_schema",
+      "breakpoints": true
+    }
+  ]
+}
