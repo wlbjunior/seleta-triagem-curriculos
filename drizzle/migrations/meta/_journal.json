@@ -8,6 +8,13 @@
       "when": 1796070737813,
       "tag": "0000_seleta_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796077046551,
+      "tag": "0001_candidaturas_email_nullable",
+      "breakpoints": true
     }
   ]
 }

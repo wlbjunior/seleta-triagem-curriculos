@@ -30,7 +30,7 @@ export type Database = {
           decidido_por: string | null
           decisao_humana: string | null
           duplicada_de: string | null
-          email: string
+          email: string | null
           id: string
           justificativa: string | null
           lacunas: string[] | null
@@ -68,7 +68,7 @@ export type Database = {
           decidido_por?: string | null
           decisao_humana?: string | null
           duplicada_de?: string | null
-          email: string
+          email?: string | null
           id?: string
           justificativa?: string | null
           lacunas?: string[] | null
@@ -106,7 +106,7 @@ export type Database = {
           decidido_por?: string | null
           decisao_humana?: string | null
           duplicada_de?: string | null
-          email?: string
+          email?: string | null
           id?: string
           justificativa?: string | null
           lacunas?: string[] | null

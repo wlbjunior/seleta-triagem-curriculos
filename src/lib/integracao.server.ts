@@ -32,7 +32,8 @@ const schemas = {
   criar_candidatura: z.object({
     canal: z.enum(["formulario", "app", "email"]).default("formulario"),
     nome: txt(200).min(1),
-    email: z.email().max(254),
+    email: optTxt(254),
+    email_informado: optTxt(254),
     telefone: optTxt(40),
     cep: optTxt(12),
     linkedin: optTxt(300),
@@ -138,10 +139,14 @@ export async function tratarIntegracao(request: Request): Promise<Response> {
           const { data: v } = await db.from("vagas").select("id").eq("codigo", p.vaga_codigo).maybeSingle();
           vaga_id = v?.id ?? null;
         }
+        const emailBruto = (p.email ?? "").trim();
+        const emailValido = emailBruto && z.email().safeParse(emailBruto).success ? emailBruto.toLowerCase() : null;
+        const motivos: string[] = [];
+        if (!emailValido && p.email_informado) motivos.push(`E-mail informado inválido: ${p.email_informado}`);
         const { data, error } = await db
           .from("candidaturas")
           .insert({
-            canal: p.canal, nome: p.nome, email: p.email, telefone: p.telefone ?? null, cep: p.cep ?? null,
+            canal: p.canal, nome: p.nome, email: emailValido, ...(motivos.length ? { motivos } : {}), telefone: p.telefone ?? null, cep: p.cep ?? null,
             linkedin: p.linkedin ?? null, vaga_codigo: p.vaga_codigo ?? null, vaga_id,
             texto_curriculo: p.texto_curriculo ?? null, arquivo_nome: p.arquivo_nome ?? null,
             consentimento_lgpd: p.consentimento_lgpd, n8n_execution_id: p.n8n_execution_id ?? null,

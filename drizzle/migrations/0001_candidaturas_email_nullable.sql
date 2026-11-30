@@ -1,0 +1,1 @@
+ALTER TABLE public.candidaturas ALTER COLUMN email DROP NOT NULL;
