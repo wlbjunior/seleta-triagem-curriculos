@@ -1,0 +1,2 @@
+CREATE UNIQUE INDEX IF NOT EXISTS candidaturas_n8n_execution_id_uniq ON public.candidaturas (n8n_execution_id) WHERE n8n_execution_id IS NOT NULL;
+ALTER TABLE public.candidaturas ADD COLUMN IF NOT EXISTS sla_notificado_em timestamptz;

@@ -93,6 +93,7 @@ const schemas = {
     titulo: txt(200).min(1),
     mensagem: optTxt(5000),
     prioridade: z.enum(["baixa", "media", "alta"]).default("media"),
+    marcar_sla: z.boolean().optional(),
   }),
   registrar_erro: z.object({
     n8n_execution_id: optTxt(120),
@@ -102,6 +103,7 @@ const schemas = {
     candidatura_id: uuid.nullish(),
   }),
   pendentes_sla: z.object({}).passthrough(),
+  consultar: z.object({ email: z.string().min(1).max(254), vaga_codigo: txt(60).min(1) }),
 };
 
 type Acao = keyof typeof schemas;
@@ -134,6 +136,13 @@ export async function tratarIntegracao(request: Request): Promise<Response> {
     switch (acao as Acao) {
       case "criar_candidatura": {
         const p = d as z.infer<typeof schemas.criar_candidatura>;
+        const buscarExistente = async () => {
+          if (!p.n8n_execution_id) return null;
+          const { data: ex } = await db.from("candidaturas").select("id, codigo").eq("n8n_execution_id", p.n8n_execution_id).maybeSingle();
+          return ex;
+        };
+        const existente = await buscarExistente();
+        if (existente) return json({ ok: true, id: existente.id, codigo: existente.codigo, reaproveitada: true });
         let vaga_id: string | null = null;
         if (p.vaga_codigo) {
           const { data: v } = await db.from("vagas").select("id").eq("codigo", p.vaga_codigo).maybeSingle();
@@ -153,7 +162,13 @@ export async function tratarIntegracao(request: Request): Promise<Response> {
           })
           .select("id, codigo")
           .single();
-        if (error) throw error;
+        if (error) {
+          if (error.code === "23505") {
+            const ex = await buscarExistente();
+            if (ex) return json({ ok: true, id: ex.id, codigo: ex.codigo, reaproveitada: true });
+          }
+          throw error;
+        }
         return json({ ok: true, id: data.id, codigo: data.codigo });
       }
       case "contexto": {
@@ -238,10 +253,17 @@ export async function tratarIntegracao(request: Request): Promise<Response> {
           .select("id")
           .single();
         if (error) throw error;
+        if (p.marcar_sla && p.candidatura_id) {
+          await db.from("candidaturas").update({ sla_notificado_em: new Date().toISOString() }).eq("id", p.candidatura_id);
+        }
         return json({ ok: true, id: data.id });
       }
       case "registrar_erro": {
-        const p = d as z.infer<typeof schemas.registrar_erro>;
+        const p = { ...(d as z.infer<typeof schemas.registrar_erro>) };
+        if (!p.candidatura_id && p.n8n_execution_id) {
+          const { data: c } = await db.from("candidaturas").select("id").eq("n8n_execution_id", p.n8n_execution_id).maybeSingle();
+          if (c) p.candidatura_id = c.id;
+        }
         const { data, error } = await db
           .from("erros_execucao")
           .insert({
@@ -267,6 +289,7 @@ export async function tratarIntegracao(request: Request): Promise<Response> {
           .from("candidaturas")
           .select("id,codigo,nome,status,rota_sugerida,updated_at,vagas(titulo,recrutador_email)")
           .in("status", ["triada", "erro"])
+          .or(`sla_notificado_em.is.null,sla_notificado_em.lt.${new Date(Date.now() - 864e5).toISOString()}`)
           .order("updated_at", { ascending: true })
           .limit(500);
         if (error) throw error;
@@ -281,6 +304,18 @@ export async function tratarIntegracao(request: Request): Promise<Response> {
           };
         });
         return json({ ok: true, itens });
+      }
+      case "consultar": {
+        const p = d as z.infer<typeof schemas.consultar>;
+        const { data, error } = await db
+          .from("candidaturas")
+          .select("codigo,status,rota_sugerida,score,created_at")
+          .ilike("email", p.email.trim().replace(/[\\%_]/g, (c) => "\\" + c))
+          .eq("vaga_codigo", p.vaga_codigo)
+          .order("created_at", { ascending: false })
+          .limit(5);
+        if (error) throw error;
+        return json({ ok: true, itens: data ?? [] });
       }
     }
   } catch (e) {

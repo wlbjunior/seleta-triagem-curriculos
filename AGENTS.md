@@ -36,3 +36,5 @@ use the editor.
 - Recruiters (any signed-in user) may only update decision columns on `candidaturas`, `resolvido` on `erros_execucao` and `lida` on `notificacoes`, enforced by column-level GRANTs; automation writes go through the integration endpoint.
 - Public sign-up is disabled; accounts are created by an admin. Signed-in pages live under `src/routes/_authenticated/` with `ssr: false` because the session is browser-stored.
 - The "Não seguir" justification rule lives in `src/lib/decisao.ts` with tests in `src/test/decisao.test.ts`.
+- `criar_candidatura` is idempotent on `n8n_execution_id` (partial unique index; on 23505 re-read and return `reaproveitada: true`) because n8n retries on timeout.
+- `pendentes_sla` skips candidaturas whose `sla_notificado_em` is within 24 h; `notificar` with `marcar_sla: true` sets it, so SLA alerts are not repeated.

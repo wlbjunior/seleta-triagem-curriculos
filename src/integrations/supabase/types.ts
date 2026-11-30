@@ -45,6 +45,7 @@ export type Database = {
           resumo_ia: string | null
           rota_sugerida: string | null
           score: number | null
+          sla_notificado_em: string | null
           status: string
           telefone: string | null
           texto_curriculo: string | null
@@ -83,6 +84,7 @@ export type Database = {
           resumo_ia?: string | null
           rota_sugerida?: string | null
           score?: number | null
+          sla_notificado_em?: string | null
           status?: string
           telefone?: string | null
           texto_curriculo?: string | null
@@ -121,6 +123,7 @@ export type Database = {
           resumo_ia?: string | null
           rota_sugerida?: string | null
           score?: number | null
+          sla_notificado_em?: string | null
           status?: string
           telefone?: string | null
           texto_curriculo?: string | null
